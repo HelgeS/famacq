@@ -65,7 +65,7 @@ numbers of the text.  Run each script from the root of the package, for example
 | Section `sec:fuzz` | `scripts/fuzz.py` | `fuzz.txt` | `fuzz/` | `report_fuzz.py` |
 | `app:bacp` | `famacq.py --ascent auto` | `bacp.txt` | `bacp/` | `report_bacp.py` |
 
-`report_materialised.py` checks each cell of `tab:materialised` against the tex.
+`report_materialised.py` compares each row of `tab:materialised` with the tex.
 
 ### Experiments
 
@@ -94,7 +94,8 @@ numbers of the text.  Run each script from the root of the package, for example
 
 ## Checks
 
-- `uv run python3 acqnogoods.py check`: OneNogood on a hand example, the oracle
+- `uv run python3 acqnogoods.py check` (2 s; it prints `all checks pass (6000
+  oracle comparisons)`): OneNogood on a hand example, the oracle
   against the `ConstraintOracle` of PyConA on 6,000 random partial queries, the
   number of *yes* answers against `|sol(T)|`, and the `3^m` solutions of
   `prop:certcost`.
@@ -111,8 +112,13 @@ parallel -j 4 --joblog jobs.log :::: jobs/targets.txt
 ```
 
 The job lists write into `results/`, so run them in a second copy of the package,
-not in the copy that holds the results of the paper.  `run.py` checks the versions
-of PyConA, CPMpy, OR-Tools and numpy.  The learning time of the runs of the paper:
+not in the copy that holds the results of the paper.  In that copy, delete the
+results of an experiment before you run its list (for example `rm -r
+results/targets` before `jobs/targets.txt`): the reports read each record they
+find.  `run.py` checks the versions of PyConA, CPMpy, OR-Tools and numpy.
+`materialised.txt` gives each cell 7,200 s and 8 CP-SAT workers; the first runs
+of the paper had other limits (see Experiments).  The learning time of the runs of
+the paper:
 
 | Jobs | Runs | Hours |
 |---|---:|---:|
@@ -127,7 +133,7 @@ of PyConA, CPMpy, OR-Tools and numpy.  The learning time of the runs of the pape
 ### Determinism
 
 Each solver call that only selects an example has a limit of 1 s, so the queries of
-a run depend on the machine and its load.  The paper ran on Linux (x86-64).  On
+a run depend on the machine and its load.  The paper ran on Linux.  On
 other machines a run asks other queries; for example, the fuzz target `cross` 0
 takes 60 queries on Linux and 88 on macOS (ARM) with the same code and target.
 The claims of the paper are the outcomes: no false constraint, a consistent `L`,
@@ -135,8 +141,8 @@ which target constraints are missed, and the certificate.  On 15 fuzz seeds with
 both arms (`results/fuzz`), a rerun on macOS gave the same outcome in each of the
 30 runs.  The tables of the paper come from the results in this package.
 
-`acqnogoods.py` and the target generators of `scripts/fuzz.py` use no solver time
-limit: a rerun of AcqNogoods gives the same record.
+`acqnogoods.py` uses no solver time limit, so a rerun of AcqNogoods gives the same
+record on each machine.  The fuzz targets depend only on the seed.
 
 ### Provenance
 
@@ -160,19 +166,29 @@ limit: a rerun of AcqNogoods gives the same record.
   records of the paper (both orders, 4 targets, one fuzz target): each one is
   identical.
 - `materialised.py` merges the modules of the development repository that the
-  baseline used, and drops the options that no run of the paper used.  The bias
-  and the pair layer are the same code (`build_pairwise_bias`, `audit`, `is_bool`
-  are imported from `famacq.py`; they are equal to the code of the runs).  The
-  records hold no hash.  The runs used three states of the code:
-  - `findc/exact`, `findc/needed` (2026-10-23): the same learner; the audit
-    of the final `L` was an earlier version.
+  baseline used, and drops the options that no run of the paper used.  It imports
+  `build_pairwise_bias`, `audit` and `is_bool` from `famacq.py`.  These are equal
+  to the code of the runs on the path without distance constraints, which each run
+  took.  The records hold no hash, so we infer the state of the code of each run
+  from the dates of the commits:
+  - `findc/exact`, `findc/needed` (2026-10-23): an earlier state, with an
+    earlier version of the audit of the final `L`.
   - `findc2/exact`, `findc2/needed` (2026-11-13): the code of `materialised.py`.
   - `*/needed_7200` (2026-11-20): the code of `materialised.py`, with 8 CP-SAT
     workers for each call (`CA_ORTOOLS_WORKERS`); the runs before used the
     OR-Tools default.
 
   We ran the code of the runs and `materialised.py` with one CP-SAT worker and no
-  solver time limits, so that each run is deterministic: EQUIV_RESULT
+  solver time limits, so that each run is deterministic.  On 34 cells (FindC on
+  the 7 targets with `exact`, FindC2 on 6 with `exact`, both on `features` and
+  `groups` with `needed`; hash seeds 0 and 1), 28 end within 900 s, and in each
+  of them both versions ask the same queries and learn the same network with the
+  same false constraints.  The other 6 end in neither version: `groups` with
+  `needed` (FindC, seeds 0 and 1; FindC2, seed 0) and FindC2 with `exact` on
+  `nvalue` (seed 1) and `nvalue-merged` (seeds 0 and 1).  The October state of
+  the code gives the same result as `materialised.py` on FindC with `exact` on
+  `anchored`, `packing-count` and `pc-count` (seeds 0 and 1), which includes 3 runs
+  with a false constraint.
 
 ## License
 
