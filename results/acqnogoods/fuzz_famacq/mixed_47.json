@@ -1,0 +1,1 @@
+{"queries": 179, "queries_to_equiv": null, "missing": ["(x[5]) -> (sum([x[7], x[6], x[2]]) >= 1)"], "spurious": [], "pending": 0, "collapses": 0, "time": 3.77, "script_sha256": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a", "shape": "mixed", "seed": 47}

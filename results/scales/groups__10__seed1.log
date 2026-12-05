@@ -1,0 +1,9 @@
+
+Learned 57 constraints in 923 queries.
+
+Learned 58 constraints in 980 queries.
+
+Learned 58 constraints in 980 queries.
+groups_41: 58 learned, 980 queries, 110.249s
+  pending=0, collapses=0, stopped=None
+  missing=0, spurious=0, consistent=True

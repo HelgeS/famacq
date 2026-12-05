@@ -1,0 +1,3 @@
+Model: nvalue_3x5  (demo nvalue-merged, scale 3, mode needed)
+  mode needed: target group sizes [5], projected bias 174,594
+  bias built: 174,594 candidates in 1.3s

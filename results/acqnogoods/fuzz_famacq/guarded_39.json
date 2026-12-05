@@ -1,0 +1,1 @@
+{"queries": 39, "queries_to_equiv": null, "missing": ["nvalue(a[2],a[3],b[1],b[0]) <= 3"], "spurious": [], "pending": 0, "collapses": 0, "time": 1.764, "script_sha256": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a", "shape": "guarded", "seed": 39}

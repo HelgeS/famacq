@@ -1,0 +1,3 @@
+Model: pc_config  (demo pc-count, scale 3, mode needed)
+  mode needed: target group sizes [2, 3, 5], projected bias 990,128
+  bias built: 990,128 candidates in 10.9s

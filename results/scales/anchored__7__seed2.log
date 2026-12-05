@@ -1,0 +1,9 @@
+
+Learned 59 constraints in 1648 queries.
+
+Learned 66 constraints in 2076 queries.
+
+Learned 66 constraints in 2077 queries.
+anchored_7x8: 66 learned, 2077 queries, 9354.741s
+  pending=0, collapses=0, stopped=None
+  missing=0, spurious=0, consistent=True

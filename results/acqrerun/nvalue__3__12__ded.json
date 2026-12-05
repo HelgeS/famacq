@@ -1,0 +1,53 @@
+{
+ "kind": "fam",
+ "t": "nvalue",
+ "scale": 3,
+ "seed": 12,
+ "arm": "ded",
+ "queries": 311,
+ "queries_to_equiv": 310,
+ "queries_positive": 170,
+ "queries_negative": 141,
+ "phase_queries": {
+  "other": 28,
+  "findscope": 261,
+  "findc": 22
+ },
+ "deduced": 4,
+ "missing": [],
+ "spurious": [],
+ "pending": 0,
+ "collapses": 0,
+ "stopped": null,
+ "certified": false,
+ "certified_full": false,
+ "certified_arity": 0,
+ "sweep_queries": 0,
+ "sweep_time": 0.0,
+ "sweep_level_times": [],
+ "sweep_out_of_time": false,
+ "n_learned": 21,
+ "time": 16.001,
+ "script_sha256": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a",
+ "solves": 684,
+ "cut": 9,
+ "load_before": [
+  8.158203125,
+  4.91552734375,
+  4.7587890625
+ ],
+ "load_after": [
+  8.1357421875,
+  5.0673828125,
+  4.8115234375
+ ],
+ "host": "n019",
+ "cpus": 2,
+ "python": "3.12.13",
+ "versions": {
+  "pycona": "0.4.1",
+  "cpmpy": "0.10.0",
+  "ortools": "9.14.6206",
+  "numpy": "2.4.2"
+ }
+}

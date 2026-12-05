@@ -1,0 +1,45 @@
+{
+  "model": "anchored_3x4",
+  "algorithm": "quacq",
+  "findc": "FindC",
+  "mode": "exact",
+  "variables": 12,
+  "target": 15,
+  "cpmpy_hash_cached": true,
+  "projected_bias": 288,
+  "group_sizes": [
+    4
+  ],
+  "bias_size": 288,
+  "bias_build_s": 0.0,
+  "queries": 100,
+  "queries_positive": 48,
+  "queries_negative": 52,
+  "n_learned": 12,
+  "learned": [
+    "(x[0,1]) != (x[0,2])",
+    "(x[1,2]) != (x[1,3])",
+    "(x[1,0]) != (x[1,1])",
+    "(x[0,0]) != (x[0,1])",
+    "(x[1,1]) != (x[1,2])",
+    "sum([x[1,0] == 1, x[1,1] == 1, x[1,2] == 1, x[1,3] == 1]) >= 1",
+    "sum([x[0,0] == 1, x[0,1] == 1, x[0,2] == 1, x[0,3] == 1]) >= 2",
+    "(x[2,1]) != (x[2,2])",
+    "(x[0,2]) != (x[0,3])",
+    "(x[2,2]) != (x[2,3])",
+    "(x[2,0]) != (x[2,1])",
+    "sum([x[2,0] == 1, x[2,1] == 1, x[2,2] == 1, x[2,3] == 1]) >= 1"
+  ],
+  "collapses": 0,
+  "pending": 0,
+  "stopped": null,
+  "time": 1.438,
+  "missing": [],
+  "spurious": [
+    "sum([x[0,0] == 1, x[0,1] == 1, x[0,2] == 1, x[0,3] == 1]) >= 2"
+  ],
+  "consistent": true,
+  "demo": "anchored",
+  "scale": 3,
+  "wall_s": 3.3
+}

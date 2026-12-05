@@ -1,0 +1,9 @@
+Model: nvalue_3x5  (demo nvalue-merged, scale 3, mode needed)
+  mode needed: target group sizes [5], projected bias 174,594
+  bias built: 174,594 candidates in 1.0s
+
+Learned 19 constraints in 527 queries.
+
+  learned 19 constraints in 4941.26s (527 queries, 419 yes / 108 no)
+  target constraints entailed by C_L: 20/20
+  learned constraints not entailed by the target: 1

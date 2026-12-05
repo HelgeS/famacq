@@ -1,0 +1,9 @@
+Model: nvalue_3x5  (demo nvalue, scale 3, mode exact)
+  mode exact: target group sizes [5], projected bias 474
+  bias built: 474 candidates in 0.0s
+
+Learned 20 constraints in 160 queries.
+
+  learned 20 constraints in 8.78s (160 queries, 71 yes / 89 no)
+  target constraints entailed by C_L: 20/20
+  learned constraints not entailed by the target: 0

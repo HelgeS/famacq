@@ -1,0 +1,1 @@
+{"kind": "fam", "t": "groups", "scale": 3, "seed": 0, "arm": "sweep", "q": 227, "toT": 219, "miss": 0, "spur": 0, "pending": 0, "collapses": 0, "stopped": null, "certified": true, "certified_full": true, "certified_arity": 13, "sweep_queries": 5, "cut": 0, "time": 6.111, "sha": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a", "load": 1.240234375}

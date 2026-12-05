@@ -1,0 +1,9 @@
+Model: cpack_n8_b3_d0.4_s3  (demo packing-count, scale 3, mode needed)
+  mode needed: target group sizes [8], projected bias 164
+  bias built: 164 candidates in 0.0s
+
+Learned 13 constraints in 76 queries.
+
+  learned 13 constraints in 1.07s (76 queries, 39 yes / 37 no)
+  target constraints entailed by C_L: 12/12
+  learned constraints not entailed by the target: 1

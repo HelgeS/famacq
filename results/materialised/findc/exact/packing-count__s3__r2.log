@@ -1,0 +1,10 @@
+Model: cpack_n8_b3_d0.4_s3  (demo packing-count, scale 3, mode exact)
+  mode exact: target group sizes [8], projected bias 160
+  bias built: 160 candidates in 0.0s
+
+Learned 11 constraints in 73 queries.
+
+  learned 11 constraints in 1.37s (73 queries, 36 yes / 37 no)
+  INCONSISTENT C_L — score is void
+  target constraints entailed by C_L: 0/12
+  learned constraints not entailed by the target: 2

@@ -1,0 +1,9 @@
+
+Learned 49 constraints in 779 queries.
+
+Learned 72 constraints in 3963 queries.
+
+Learned 72 constraints in 3963 queries.
+bacp10-count: 72 learned, 3963 queries, 7402.307s
+  pending=0, collapses=0, stopped=None
+  missing=0, spurious=0, consistent=True

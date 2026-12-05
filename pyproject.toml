@@ -1,0 +1,35 @@
+[project]
+name = "famacq"
+version = "1.0.0"
+description = "FamAcq: constraint acquisition with families of aggregate constraints (replication package)"
+readme = "README.md"
+license = "MIT"
+requires-python = "==3.12.*"
+dependencies = [
+    "cpmpy==0.10.0",
+    "numpy==2.4.2",
+    "ortools==9.14.6206",
+    "pycona==0.4.1",
+    "python-sat==0.1.8.dev17",
+]
+
+[tool.uv]
+package = false
+# the transitive versions of the environment of the paper
+constraint-dependencies = [
+    "absl-py==2.4.0",
+    "immutabledict==4.3.1",
+    "joblib==1.5.3",
+    "networkx==3.6.1",
+    "packaging==26.0",
+    "pandas==3.0.1",
+    "protobuf==6.31.1",
+    "python-dateutil==2.9.0.post0",
+    "scikit-learn==1.8.0",
+    "scipy==1.17.1",
+    "setuptools==82.0.0",
+    "six==1.17.0",
+    "threadpoolctl==3.6.0",
+    "typing-extensions==4.15.0",
+    "tzdata==2025.3",
+]

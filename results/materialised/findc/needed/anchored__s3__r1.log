@@ -1,0 +1,9 @@
+Model: anchored_3x4  (demo anchored, scale 3, mode needed)
+  mode needed: target group sizes [4], projected bias 19,074
+  bias built: 19,074 candidates in 0.2s
+
+Learned 12 constraints in 299 queries.
+
+  learned 12 constraints in 850.93s (299 queries, 230 yes / 69 no)
+  target constraints entailed by C_L: 15/15
+  learned constraints not entailed by the target: 0

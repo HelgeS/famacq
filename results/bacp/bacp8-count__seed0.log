@@ -1,0 +1,9 @@
+
+Learned 49 constraints in 909 queries.
+
+Learned 66 constraints in 3394 queries.
+
+Learned 66 constraints in 3394 queries.
+bacp8-count: 66 learned, 3394 queries, 4172.570s
+  pending=0, collapses=0, stopped=None
+  missing=0, spurious=0, consistent=True

@@ -1,0 +1,9 @@
+Model: sandwich  (demo features, scale 3, mode exact)
+  mode exact: target group sizes [2, 3], projected bias 359
+  bias built: 359 candidates in 0.0s
+
+Learned 15 constraints in 109 queries.
+
+  learned 15 constraints in 1.36s (109 queries, 47 yes / 62 no)
+  target constraints entailed by C_L: 20/20
+  learned constraints not entailed by the target: 0

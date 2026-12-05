@@ -1,0 +1,37 @@
+{
+ "learner": "AcqNogoods",
+ "gen": "random",
+ "target": "cross",
+ "scale": 3,
+ "seed": 40,
+ "order_seed": 0,
+ "variables": 7,
+ "state": "limit: queries",
+ "queries": 20000,
+ "queries_deduced": 14805,
+ "main_yes": 10868,
+ "main_no": 739,
+ "nogoods": 739,
+ "max_arity": 6,
+ "equivalent": true,
+ "sound": true,
+ "to_T": [
+  17370,
+  12175
+ ],
+ "cutoff": {
+  "10": {
+   "queries": 153,
+   "queries_deduced": 144,
+   "equivalent": false
+  },
+  "100": {
+   "queries": 14052,
+   "queries_deduced": 9351,
+   "equivalent": false
+  }
+ },
+ "time": 4.25,
+ "limit": 20000,
+ "script_sha256": "843b9ec5f8eec1517381d9e0b5cc3dc6801f16fc6f0c294fb2e26999d21b5b9a"
+}
