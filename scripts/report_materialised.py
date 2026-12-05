@@ -141,6 +141,11 @@ def main():
     diag()
 
 
+def joins_of(path):
+    """The statistics of each join in a log of the faster test."""
+    return [ast.literal_eval(m) for m in re.findall(r"^\[fast_join \d+\] (\{.*\})$", path.read_text(), re.M)]
+
+
 def diag():
     """The diagnostic runs of FindC2 on packing-count (the last paragraph of sec:materialised)."""
     print()
@@ -162,6 +167,10 @@ def diag():
                     stop += "; a stack dump inside join_con_net"
                 text = "; ".join(f"|Delta| {j['n1']}, product {j['product']:,}, kept {j['kept']:,}" for j in big)
                 print(f"- {arm}, {mode}, seed {seed}: stopped at {rec['wall_s']:.0f} s, {stop}" + (f"; {text}" if text else ""))
+    largest = [max((j["product"] for j in joins_of(RES / "diag" / "fastjoin" / f"packing-count__{mode}" / f"seed{seed}.log")),
+                   default=0) for mode in ("exact", "needed") for seed in range(3)]
+    print(f"- fastjoin: the largest join of each of the {len(largest)} runs forms {min(largest):,} to {max(largest):,} "
+          f"conjunctions (at least 400,000: {min(largest) >= 400_000})")
     for mode in ("exact", "needed"):
         log = (RES / "diag" / "check" / f"packing-count__{mode}.log").read_text()
         joins = [ast.literal_eval(m) for m in re.findall(r"^\[fast_join \d+\] (\{.*\})$", log, re.M)]
