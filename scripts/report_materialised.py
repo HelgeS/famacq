@@ -18,6 +18,9 @@ cell, ``materialised.py one``) and the ``raw`` runs of ``results/acqrerun``
   (a module of the development repository that is not in this package); its log
   has one line for each join: ``n1`` = |Delta|, ``n2`` = the members of the other
   side, ``product`` = n1 x n2, ``kept`` = the members after the test.
+  ``diag/check``: the same test in a mode that also runs the join of PyConA and
+  stops on a difference (``compared: True``); a join with a product above 20,000
+  skips PyConA (``compared: False``).
 
 Each cell: the query range; the false constraints (sum over the runs).
 
@@ -159,6 +162,13 @@ def diag():
                     stop += "; a stack dump inside join_con_net"
                 text = "; ".join(f"|Delta| {j['n1']}, product {j['product']:,}, kept {j['kept']:,}" for j in big)
                 print(f"- {arm}, {mode}, seed {seed}: stopped at {rec['wall_s']:.0f} s, {stop}" + (f"; {text}" if text else ""))
+    for mode in ("exact", "needed"):
+        log = (RES / "diag" / "check" / f"packing-count__{mode}.log").read_text()
+        joins = [ast.literal_eval(m) for m in re.findall(r"^\[fast_join \d+\] (\{.*\})$", log, re.M)]
+        same = [j for j in joins if j["compared"]]
+        big = max(same, key=lambda j: j["product"])
+        print(f"- check, {mode}: {len(same)} joins equal to the join of PyConA, the largest with |Delta| {big['n1']}, "
+              f"kept {big['kept']:,}; not compared (above 20,000 pairs): {len(joins) - len(same)}")
 
 
 if __name__ == "__main__":

@@ -60,7 +60,7 @@ numbers of the text.  Run each script from the root of the package, for example
 |---|---|---|---|---|
 | Table `tab:results`, Section `sec:results` | `run.py` (`famacq.py`) | `targets.txt`, `acqrerun.txt` | `targets/`, `acqrerun/` | `report_targets.py` |
 | Table `tab:scales` (`app:scales`), scale text of `sec:results` | `famacq.py` | `scales.txt` | `scales/` | `report_targets.py` |
-| Table `tab:materialised` (`app:baseline`), Section `sec:materialised` | `materialised.py`; FamAcq: `run.py ... raw` | `materialised.txt`, `acqrerun.txt` | `materialised/`, `acqrerun/` | `report_materialised.py` |
+| Table `tab:materialised` (`app:baseline`), Section `sec:materialised` | `materialised.py`; FamAcq: `run.py ... raw` | `materialised.txt`, `acqrerun.txt` | `materialised/` (with `diag/`), `acqrerun/` | `report_materialised.py` |
 | Tables `tab:acqnogoods`, `tab:acqscales` and the text of `app:acqnogoods` | `acqnogoods.py`; FamAcq: `run.py`, `scripts/fuzz_one.py` | `acqnogoods.txt`, `targets.txt`, `acqrerun.txt` | `acqnogoods/`, `targets/`, `acqrerun/` | `report_acqnogoods.py` |
 | Section `sec:fuzz` | `scripts/fuzz.py` | `fuzz.txt` | `fuzz/` | `report_fuzz.py` |
 | `app:bacp` | `famacq.py --ascent auto` | `bacp.txt` | `bacp/` | `report_bacp.py` |
@@ -88,8 +88,11 @@ numbers of the text.  Run each script from the root of the package, for example
   stack dump is inside the join.  `fastjoin` adds a faster test for redundant
   members of the join, which logs the size of each join.  This test is a module of
   the development repository and is not in the package, so these runs are a record
-  only.  In the logs we removed the frames of the development code and shortened
-  the paths.  `report_materialised.py` prints a summary.
+  only.  `check/` holds a run of the test that also runs the join of PyConA and
+  stops on a difference: the two joins keep the same members on each join up to
+  20,000 pairs, which includes the join of 48 bounds that keeps 660.  In the logs
+  we removed the frames of the development code and shortened the paths.
+  `report_materialised.py` prints a summary.
 - `acqnogoods`: AcqNogoods on the 7 targets (30 seeds) and on `groups` at s = 4, 6,
   10 (10 seeds), in the random (`shuf`) and in the declared (`decl`) variable order
   of OneNogood; FamAcq with the sweep on `groups` (`fam_groups_*_sweep.json`,

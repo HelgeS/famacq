@@ -1,0 +1,15 @@
+[fast_join 1] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': True}
+[fast_join 2] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': True}
+[fast_join 3] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': True}
+[fast_join 4] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': True}
+[fast_join 5] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': True}
+[fast_join 6] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 2, 'atoms': 2, 's': 0.001, 'compared': True}
+[fast_join 7] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': True}
+[fast_join 8] {'n1': 52, 'n2': 26, 'product': 1352, 'kept': 796, 'dup': 221, 'unsat': 335, 'solves': 260, 'atoms': 52, 's': 1.023, 'compared': True}
+[fast_join 9] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 1, 'atoms': 2, 's': 0.001, 'compared': True}
+[fast_join 10] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 1, 'atoms': 2, 's': 0.001, 'compared': True}
+[fast_join 11] {'n1': 796, 'n2': 616, 'product': 490336, 'kept': 56635, 'dup': 164825, 'unsat': 268876, 'solves': 974, 'atoms': 52, 's': 10.28, 'compared': False}
+Timeout (0:10:00)!
+Thread 0x00001555553cd000 (most recent call first):
+  File "site-packages/cpmpy/expressions/core.py", line 611 in __init__
+  File 
