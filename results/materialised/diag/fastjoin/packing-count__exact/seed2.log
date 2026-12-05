@@ -1,0 +1,27 @@
+Model: cpack_n8_b3_d0.4_s3  (demo packing-count, scale 3, mode exact)
+  mode exact: target group sizes [8], projected bias 160
+  bias built: 160 candidates in 0.0s
+[fast_join 1] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.005, 'compared': None}
+[fast_join 2] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 3] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 4] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 5] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 1, 'atoms': 2, 's': 0.001, 'compared': None}
+[fast_join 6] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 7] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 2, 'atoms': 2, 's': 0.001, 'compared': None}
+[fast_join 8] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 9] {'n1': 48, 'n2': 24, 'product': 1152, 'kept': 660, 'dup': 172, 'unsat': 320, 'solves': 244, 'atoms': 48, 's': 0.897, 'compared': None}
+[fast_join 10] {'n1': 660, 'n2': 613, 'product': 404580, 'kept': 41924, 'dup': 146600, 'unsat': 216056, 'solves': 429, 'atoms': 48, 's': 6.096, 'compared': None}
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77, in learn
+    c = self.env.run_findc(scope)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  (frames of the development code removed)
+  File "site-packages/cpmpy/expressions/python_builtins.py", line 67, in all
+    return Operator("and", collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError

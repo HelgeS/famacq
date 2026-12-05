@@ -82,6 +82,14 @@ numbers of the text.  Run each script from the root of the package, for example
   2 after 2 h, and they left no record.  A run that a limit stopped has the record
   `"error": "killed before finishing"`.  The logs of the 7,200 s runs held stack
   dumps of the development repository; we removed them.
+- `materialised/diag`: the diagnostic runs of FindC2 on `packing-count` (the last
+  paragraph of `sec:materialised`; `exact` and `needed`, hash seeds 0 to 2, limit
+  2,400 s, a stack dump each 600 s).  `stock` is the FindC2 of the table: each
+  stack dump is inside the join.  `fastjoin` adds a faster test for redundant
+  members of the join, which logs the size of each join.  This test is a module of
+  the development repository and is not in the package, so these runs are a record
+  only.  In the logs we removed the frames of the development code and shortened
+  the paths.  `report_materialised.py` prints a summary.
 - `acqnogoods`: AcqNogoods on the 7 targets (30 seeds) and on `groups` at s = 4, 6,
   10 (10 seeds), in the random (`shuf`) and in the declared (`decl`) variable order
   of OneNogood; FamAcq with the sweep on `groups` (`fam_groups_*_sweep.json`,
@@ -179,9 +187,10 @@ record on each machine.  The fuzz targets depend only on the seed.
     OR-Tools default.
 
   We ran the code of the runs and `materialised.py` with one CP-SAT worker and no
-  solver time limits, so that each run is deterministic.  On 34 cells (FindC on
-  the 7 targets with `exact`, FindC2 on 6 with `exact`, both on `features` and
-  `groups` with `needed`; hash seeds 0 and 1), 28 end within 900 s, and in each
+  solver time limits, so that each run is deterministic.  We compared 34 pairs of
+  runs: 17 cells (FindC on the 7 targets with `exact`, FindC2 on 6 with `exact`,
+  both on `features` and `groups` with `needed`), each with the hash seeds 0 and
+  1.  28 pairs end within 900 s, and in each
   of them both versions ask the same queries and learn the same network with the
   same false constraints.  The other 6 end in neither version: `groups` with
   `needed` (FindC, seeds 0 and 1; FindC2, seed 0) and FindC2 with `exact` on

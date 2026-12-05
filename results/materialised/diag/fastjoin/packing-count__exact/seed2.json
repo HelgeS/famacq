@@ -1,0 +1,7 @@
+{
+  "demo": "packing-count",
+  "scale": 3,
+  "mode": "exact",
+  "error": "killed before finishing",
+  "wall_s": 600.5
+}

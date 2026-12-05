@@ -1,0 +1,25 @@
+Model: cpack_n8_b3_d0.4_s3  (demo packing-count, scale 3, mode exact)
+  mode exact: target group sizes [8], projected bias 160
+  bias built: 160 candidates in 0.0s
+[fast_join 1] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 2] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 3] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 4] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 5] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 2, 'atoms': 2, 's': 0.001, 'compared': None}
+[fast_join 6] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 1, 'atoms': 2, 's': 0.001, 'compared': None}
+[fast_join 7] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 8] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 9] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 10] {'n1': 24, 'n2': 6, 'product': 144, 'kept': 129, 'dup': 15, 'unsat': 0, 'solves': 3, 'atoms': 24, 's': 0.017, 'compared': None}
+[fast_join 11] {'n1': 129, 'n2': 39, 'product': 5031, 'kept': 2027, 'dup': 3004, 'unsat': 0, 'solves': 4, 'atoms': 24, 's': 0.046, 'compared': None}
+[fast_join 12] {'n1': 2027, 'n2': 1512, 'product': 3064824, 'kept': 105749, 'dup': 2959075, 'unsat': 0, 'solves': 2, 'atoms': 24, 's': 28.736, 'compared': None}
+Timeout (0:10:00)!
+Thread 0x00001555553cd000 (most recent call first):
+  <no Python frame>
+Traceback (most recent call last):
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77, in learn
+    c = self.env.run_findc(scope)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  (frames of the development code removed)
+MemoryError

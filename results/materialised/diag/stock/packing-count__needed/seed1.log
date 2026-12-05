@@ -1,0 +1,36 @@
+Model: cpack_n8_b3_d0.4_s3  (demo packing-count, scale 3, mode needed)
+  mode needed: target group sizes [8], projected bias 164
+  bias built: 164 candidates in 0.0s
+Timeout (0:10:00)!
+Thread 0x00001555553cd000 (most recent call first):
+  File "site-packages/cpmpy/expressions/core.py", line 181 in __hash__
+  File "site-packages/pycona/find_constraint/utils.py", line 128 in <genexpr>
+  File "site-packages/pycona/find_constraint/utils.py", line 126 in remove_redundant_conj
+  File "site-packages/pycona/find_constraint/utils.py", line 71 in join_con_net
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77 in learn
+  (frames of the development code removed)
+Timeout (0:10:00)!
+Thread 0x00001555553cd000 (most recent call first):
+  File "site-packages/pycona/find_constraint/utils.py", line 128 in <genexpr>
+  File "site-packages/pycona/find_constraint/utils.py", line 126 in remove_redundant_conj
+  File "site-packages/pycona/find_constraint/utils.py", line 71 in join_con_net
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77 in learn
+  (frames of the development code removed)
+Timeout (0:10:00)!
+Thread 0x00001555553cd000 (most recent call first):
+  File "site-packages/pycona/find_constraint/utils.py", line 128 in <genexpr>
+  File "site-packages/pycona/find_constraint/utils.py", line 126 in remove_redundant_conj
+  File "site-packages/pycona/find_constraint/utils.py", line 71 in join_con_net
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77 in learn
+  (frames of the development code removed)
+Current thread 0x00001555553cd000 (most recent call first):
+  File "site-packages/cpmpy/expressions/core.py", line 181 in __hash__
+  File "site-packages/pycona/find_constraint/utils.py", line 128 in <genexpr>
+  File "site-packages/pycona/find_constraint/utils.py", line 126 in remove_redundant_conj
+  File "site-packages/pycona/find_constraint/utils.py", line 71 in join_con_net
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77 in learn
+  (frames of the development code removed)

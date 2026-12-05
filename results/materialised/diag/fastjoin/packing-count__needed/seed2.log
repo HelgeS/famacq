@@ -1,0 +1,35 @@
+Model: cpack_n8_b3_d0.4_s3  (demo packing-count, scale 3, mode needed)
+  mode needed: target group sizes [8], projected bias 164
+  bias built: 164 candidates in 0.0s
+[fast_join 1] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 2] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 3] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 4] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 5] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 1, 'atoms': 2, 's': 0.001, 'compared': None}
+[fast_join 6] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 7] {'n1': 2, 'n2': 2, 'product': 4, 'kept': 3, 'dup': 1, 'unsat': 0, 'solves': 2, 'atoms': 2, 's': 0.001, 'compared': None}
+[fast_join 8] {'n1': 4, 'n2': 3, 'product': 12, 'kept': 5, 'dup': 2, 'unsat': 5, 'solves': 6, 'atoms': 4, 's': 0.004, 'compared': None}
+[fast_join 9] {'n1': 52, 'n2': 26, 'product': 1352, 'kept': 796, 'dup': 221, 'unsat': 335, 'solves': 261, 'atoms': 52, 's': 1.05, 'compared': None}
+[fast_join 10] {'n1': 796, 'n2': 698, 'product': 555608, 'kept': 61328, 'dup': 205129, 'unsat': 289151, 'solves': 980, 'atoms': 52, 's': 10.862, 'compared': None}
+Timeout (0:10:00)!
+Thread 0x00001555553cd000 (most recent call first):
+  File "site-packages/cpmpy/expressions/utils.py", line 82 in flatlist
+  File "site-packages/cpmpy/expressions/core.py", line 611 in __init__
+  File "site-packages/cpmpy/expressions/python_builtins.py", line 67 in all
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77 in learn
+  (frames of the development code removed)
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  (frames of the development code removed)
+  File "site-packages/pycona/active_algorithms/quacq.py", line 77, in learn
+    c = self.env.run_findc(scope)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  (frames of the development code removed)
+  File "site-packages/cpmpy/expressions/python_builtins.py", line 67, in all
+    return Operator("and", collect)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError

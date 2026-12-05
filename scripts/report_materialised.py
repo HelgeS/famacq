@@ -12,15 +12,23 @@ cell, ``materialised.py one``) and the ``raw`` runs of ``results/acqrerun``
   ``"error": "killed before finishing"``.
 * The FindC runs of ``nvalue-merged`` with ``needed``: 1 record; the 2 other runs
   were stopped by hand after 2 h and left no record.
+* ``diag/{stock,fastjoin}/packing-count__{exact,needed}/seed{0,1,2}``: the
+  diagnostic runs of FindC2 on ``packing-count`` (limit 2,400 s, a stack dump each
+  600 s).  ``fastjoin`` ran with a faster test for redundant members of the join
+  (a module of the development repository that is not in this package); its log
+  has one line for each join: ``n1`` = |Delta|, ``n2`` = the members of the other
+  side, ``product`` = n1 x n2, ``kept`` = the members after the test.
 
 Each cell: the query range; the false constraints (sum over the runs).
 
     uv run python3 scripts/report_materialised.py
 """
 
+import ast
 import glob
 import json
 import pickle
+import re
 import statistics as st
 import sys
 from pathlib import Path
@@ -126,6 +134,31 @@ def main():
     print(f"- packing-count, FindC2: {len(records('findc2', 'exact', 'packing-count')[0])} runs with the exact bias "
           f"(|B| = 160) and no result in 2,400 s")
     print(f"- mean of the raw FamAcq runs: { {t: round(st.mean(r['queries'] for r in raw[t])) for t in TARGETS} }")
+
+    diag()
+
+
+def diag():
+    """The diagnostic runs of FindC2 on packing-count (the last paragraph of sec:materialised)."""
+    print()
+    print("Diagnostic runs of FindC2 on packing-count (results/materialised/diag)")
+    for arm in ("stock", "fastjoin"):
+        for mode in ("exact", "needed"):
+            for seed in range(3):
+                base = RES / "diag" / arm / f"packing-count__{mode}" / f"seed{seed}"
+                log, rec = base.with_suffix(".log").read_text(), json.load(open(base.with_suffix(".json")))
+                joins = [ast.literal_eval(m) for m in re.findall(r"^\[fast_join \d+\] (\{.*\})$", log, re.M)]
+                big = [j for j in joins if j["n1"] >= 24]
+                if "MemoryError" in log:
+                    stop = "MemoryError"
+                elif rec["wall_s"] < 2390:  # killed with no message: the log ends inside a stack dump
+                    stop = "killed before the limit, the log is cut off"
+                else:
+                    stop = "the limit"
+                if "join_con_net" in re.findall(r"line \d+ in (\w+)", log):
+                    stop += "; a stack dump inside join_con_net"
+                text = "; ".join(f"|Delta| {j['n1']}, product {j['product']:,}, kept {j['kept']:,}" for j in big)
+                print(f"- {arm}, {mode}, seed {seed}: stopped at {rec['wall_s']:.0f} s, {stop}" + (f"; {text}" if text else ""))
 
 
 if __name__ == "__main__":
