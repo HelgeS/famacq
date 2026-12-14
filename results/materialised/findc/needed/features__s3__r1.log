@@ -1,9 +1,9 @@
 Model: sandwich  (demo features, scale 3, mode needed)
   mode needed: target group sizes [2, 3], projected bias 6,512
-  bias built: 6,512 candidates in 0.0s
+  bias built: 6,457 candidates in 0.0s
 
-Learned 15 constraints in 156 queries.
+Learned 14 constraints in 142 queries.
 
-  learned 15 constraints in 35.43s (156 queries, 78 yes / 78 no)
+  learned 14 constraints in 31.24s (142 queries, 67 yes / 75 no)
   target constraints entailed by C_L: 20/20
   learned constraints not entailed by the target: 0

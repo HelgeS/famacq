@@ -59,7 +59,7 @@ numbers of the text.  Run each script from the root of the package, for example
 | Paper | Learner | Jobs | Results | Report |
 |---|---|---|---|---|
 | Table `tab:results`, Section `sec:results` | `run.py` (`famacq.py`) | `targets.txt`, `acqrerun.txt` | `targets/`, `acqrerun/` | `report_targets.py` |
-| Table `tab:scales` (`app:scales`), scale text of `sec:results` | `famacq.py` | `scales.txt` | `scales/` | `report_targets.py` |
+| Table `tab:scales` (`app:scales`), scale text of `sec:results` | `run.py` (`famacq.py`) | `scales.txt` | `scales/` | `report_targets.py` |
 | Table `tab:materialised` (`app:baseline`), Section `sec:materialised` | `materialised.py`; FamAcq: `run.py ... raw` | `materialised.txt`, `acqrerun.txt` | `materialised/` (with `diag/`), `acqrerun/` | `report_materialised.py` |
 | Tables `tab:acqnogoods`, `tab:acqscales` and the text of `app:acqnogoods` | `acqnogoods.py`; FamAcq: `run.py`, `scripts/fuzz_one.py` | `acqnogoods.txt`, `targets.txt`, `acqrerun.txt` | `acqnogoods/`, `targets/`, `acqrerun/` | `report_acqnogoods.py` |
 | Section `sec:fuzz` | `scripts/fuzz.py` | `fuzz.txt` | `fuzz/` | `report_fuzz.py` |
@@ -78,6 +78,10 @@ numbers of the text.  Run each script from the root of the package, for example
 - `materialised`: QuAcq with FindC and with FindC2 on the `exact` and `needed`
   biases, 3 runs for each cell.  FindC ran with no time limit and FindC2 with
   2,400 s.  The cells with no result ran again with 7,200 s (`*/needed_7200/`).
+  The targets with Boolean pairs (`features`, `groups`, `pc-count`) ran again with
+  the five Boolean pair relations of `famacq.py` and 7,200 s for each cell, as
+  `jobs/materialised.txt` gives them.  On `pc-count` with `needed`, the same records
+  are also in `*/needed_7200/`, which the report reads.
   Of the FindC runs on `nvalue-merged` with `needed`, 1 ended; we stopped the other
   2 after 2 h, and they left no record.  A run that a limit stopped has the record
   `"error": "killed before finishing"`.  The logs of the 7,200 s runs held stack
@@ -96,10 +100,14 @@ numbers of the text.  Run each script from the root of the package, for example
 - `acqnogoods`: AcqNogoods on the 7 targets (30 seeds) and on `groups` at s = 4, 6,
   10 (10 seeds), in the random (`shuf`) and in the declared (`decl`) variable order
   of OneNogood; FamAcq with the sweep on `groups` (`fam_groups_*_sweep.json`,
-  30 minutes; `sweep_timeouts.log` lists the 16 runs that did not end); and the
+  24 h; `sweep_timeouts.log` lists the 10 runs that did not end); and the
   fuzz comparison, 60 targets of each shape (`fuzz_acqnogoods/`, `fuzz_famacq/`).
+  Each record of `fuzz_famacq/` is equal (queries and missed constraints) to the
+  `default` run of the same seed in `results/fuzz`.
 - `fuzz`: FamAcq with the default stop and with the sweep on 800 `mixed`, 400
   `cross` and 300 `guarded` targets (`scripts/fuzz.py`; the seed fixes the target).
+  The runs wrote one file for each 50 seeds; `results/fuzz` merges them into one
+  file for each shape.
 - `bacp`: FamAcq with `--ascent auto` on BACP with 8 and 10 periods, and on 8
   periods with the sweep (stopped after six days; only its log is here).
 
@@ -133,13 +141,13 @@ the paper:
 
 | Jobs | Runs | Hours |
 |---|---:|---:|
-| `targets.txt` | 240 | 2 |
-| `acqrerun.txt` | 480 | 2 |
-| `scales.txt` | 18 | 7 |
-| `bacp.txt` | 3 | 3, and six days for the sweep |
-| `fuzz.txt` | 30 (1,500 seeds, 2 arms) | 5 |
-| `acqnogoods.txt` | 880 | 14, and 8 for the sweeps at their limit |
-| `materialised.txt` | 84 | 42, and about 32 for the runs at their limit |
+| `targets.txt` | 240 | 1.6 |
+| `acqrerun.txt` | 480 | 1.7 |
+| `scales.txt` | 18 | 3.4 |
+| `bacp.txt` | 3 | 3.5, and six days for the sweep |
+| `fuzz.txt` | 30 (1,500 seeds, 2 arms) | 2.6 |
+| `acqnogoods.txt` | 880 | 16, and 240 for the sweeps at their limit |
+| `materialised.txt` | 84 | 42, and about 34 for the runs at their limit |
 
 ### Determinism
 
@@ -162,13 +170,8 @@ record on each machine.  The fuzz targets depend only on the seed.
   next to the file, and one attribute name of the OR-Tools pin.  The syntax trees
   are equal otherwise.  Each JSON of FamAcq records `script_sha256`, the SHA-256 of
   the file of its run:
-  - `cb6a05d25380`: `targets`, `acqrerun`, the `acqnogoods` runs of FamAcq.
-  - `a10da4595c5a`: `scales`, `fuzz`, `bacp`.  This earlier version had no
-    built-in guard closure.  On `guarded`, the fuzz runs declared the same items
-    through the scope argument (`guarded_items_cross` of the development
-    repository).  On `mixed` and `cross` the closure adds no item, and on the
-    targets of `scales` and `bacp` neither.  So `famacq.py` with its defaults
-    reruns each experiment.
+  - `75cf0a8d7d8f`: each run of FamAcq (`targets`, `acqrerun`, `scales`, `fuzz`,
+    `bacp` and the FamAcq runs of `acqnogoods`).
   - `REFERENCE_SHA256` in `famacq.py` names an earlier implementation that each
     result records; that file is not part of the package.
 - `acqnogoods.py` is the file of the runs (`script_sha256` = `843b9ec5f8ee`), with
@@ -188,6 +191,10 @@ record on each machine.  The fuzz targets depend only on the seed.
   - `*/needed_7200` (2026-11-20): the code of `materialised.py`, with 8 CP-SAT
     workers for each call (`CA_ORTOOLS_WORKERS`); the runs before used the
     OR-Tools default.
+  - `features`, `groups` and `pc-count`, all cells (2026-12-14): `materialised.py`
+    with the five Boolean pair relations and 8 CP-SAT workers.  The file of these
+    runs differs only in the estimate of |B| before the build, which counted six
+    relations for each Boolean pair; `bias_size` in each record is the true count.
 
   We ran the code of the runs and `materialised.py` with one CP-SAT worker and no
   solver time limits, so that each run is deterministic.  We compared 34 pairs of
@@ -200,7 +207,12 @@ record on each machine.  The fuzz targets depend only on the seed.
   `nvalue` (seed 1) and `nvalue-merged` (seeds 0 and 1).  The October state of
   the code gives the same result as `materialised.py` on FindC with `exact` on
   `anchored`, `packing-count` and `pc-count` (seeds 0 and 1), which includes 3 runs
-  with a false constraint.
+  with a false constraint.  This check ran with the earlier pair layer of six
+  Boolean relations (it also listed `v -> ~u`, the clause of `u -> ~v`), which the
+  records of `anchored`, `nvalue`, `nvalue-merged` and `packing-count` share: these
+  targets have no Boolean pair, so their bias is the same with five relations.  The
+  records of `features`, `groups` and `pc-count` come from `materialised.py` itself
+  (2026-12-14, above).
 
 ## License
 

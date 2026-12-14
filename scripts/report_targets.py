@@ -111,7 +111,7 @@ def main():
     scale = defaultdict(list)
     for f in glob.glob(str(ROOT / "results" / "scales" / "*.json")):
         r = json.load(open(f))
-        scale[r["demo"], r["scale"]].append(r)
+        scale[r["t"], r["scale"]].append(r)
     print()
     print("% Table tab:scales")
     for t, s in SCALES:

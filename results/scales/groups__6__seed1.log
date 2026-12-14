@@ -1,9 +1,0 @@
-
-Learned 35 constraints in 494 queries.
-
-Learned 36 constraints in 532 queries.
-
-Learned 36 constraints in 532 queries.
-groups_25: 36 learned, 532 queries, 46.833s
-  pending=0, collapses=0, stopped=None
-  missing=0, spurious=0, consistent=True

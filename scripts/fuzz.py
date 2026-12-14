@@ -15,8 +15,7 @@ Boolean guard).  The seed fixes the target.  Each target runs with two arms of
 
 The guard closure of ``famacq.py`` (on by default) adds no item on a ``mixed`` or
 ``cross`` target and 12 items on each ``guarded`` target.  The runs of the paper
-were made without the built-in closure; on ``guarded`` they declared the same
-items through the scope argument, so the default reruns each shape.
+used this default.
 
 The script prints, for each arm: runs, false constraints, incomplete runs, misses inside
 the items H, certified runs and queries.

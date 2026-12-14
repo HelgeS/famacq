@@ -29,25 +29,25 @@
  "n_learned": 21,
  "consistent": true,
  "target": 20,
- "time": 18.05,
- "time_to_equiv": 15.066,
+ "time": 16.539,
+ "time_to_equiv": 14.028,
  "guard_closure": "cross",
- "script_sha256": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a",
+ "script_sha256": "75cf0a8d7d8f9aeadf4a6d69757a453fe1fcbde159b8c3baf0bd4bf6a11816d0",
  "solves": 909,
  "cut": 8,
  "load_before": [
-  7.9443359375,
-  6.8310546875,
-  3.67578125
+  33.11083984375,
+  27.11572265625,
+  20.1396484375
  ],
  "load_after": [
-  7.9609375,
-  6.90771484375,
-  3.76904296875
+  33.08544921875,
+  27.40478515625,
+  20.34619140625
  ],
- "host": "n020",
+ "host": "n021",
  "cpus": 2,
- "python": "3.12.13",
+ "python": "3.12.16",
  "versions": {
   "pycona": "0.4.1",
   "cpmpy": "0.10.0",

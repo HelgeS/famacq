@@ -1,0 +1,146 @@
+{
+ "kind": "fam",
+ "t": "groups",
+ "scale": 6,
+ "seed": 8,
+ "arm": "sweep",
+ "queries": 526,
+ "queries_to_equiv": 492,
+ "queries_positive": 245,
+ "queries_negative": 281,
+ "phase_queries": {
+  "other": 93,
+  "findscope": 426,
+  "findc": 7
+ },
+ "deduced": 41,
+ "missing": [],
+ "spurious": [],
+ "pending": 0,
+ "collapses": 0,
+ "stopped": null,
+ "certified": true,
+ "certified_full": true,
+ "certified_arity": 25,
+ "sweep_queries": 25,
+ "sweep_time": 2016.3,
+ "sweep_level_times": [
+  [
+   3,
+   34.66
+  ],
+  [
+   4,
+   36.54
+  ],
+  [
+   5,
+   37.57
+  ],
+  [
+   6,
+   39.71
+  ],
+  [
+   7,
+   45.2
+  ],
+  [
+   8,
+   56.49
+  ],
+  [
+   9,
+   81.67
+  ],
+  [
+   10,
+   131.82
+  ],
+  [
+   11,
+   205.47
+  ],
+  [
+   12,
+   298.81
+  ],
+  [
+   13,
+   421.95
+  ],
+  [
+   14,
+   565.57
+  ],
+  [
+   15,
+   704.56
+  ],
+  [
+   16,
+   819.1
+  ],
+  [
+   17,
+   930.83
+  ],
+  [
+   18,
+   1063.85
+  ],
+  [
+   19,
+   1279.92
+  ],
+  [
+   20,
+   1387.03
+  ],
+  [
+   21,
+   1521.86
+  ],
+  [
+   22,
+   1656.43
+  ],
+  [
+   23,
+   1792.6
+  ],
+  [
+   24,
+   1919.8
+  ],
+  [
+   25,
+   2047.61
+  ]
+ ],
+ "sweep_out_of_time": false,
+ "n_learned": 36,
+ "time": 2047.841,
+ "script_sha256": "75cf0a8d7d8f9aeadf4a6d69757a453fe1fcbde159b8c3baf0bd4bf6a11816d0",
+ "solves": 1721,
+ "cut": 23,
+ "load_before": [
+  20.1416015625,
+  23.65087890625,
+  26.8916015625
+ ],
+ "load_after": [
+  17.123046875,
+  18.6298828125,
+  21.0390625
+ ],
+ "host": "n021",
+ "cpus": 2,
+ "python": "3.12.16",
+ "versions": {
+  "pycona": "0.4.1",
+  "cpmpy": "0.10.0",
+  "ortools": "9.14.6206",
+  "numpy": "2.4.2"
+ }
+}

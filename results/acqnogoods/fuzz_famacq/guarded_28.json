@@ -1,1 +1,1 @@
-{"queries": 63, "queries_to_equiv": 52, "missing": [], "spurious": [], "pending": 0, "collapses": 0, "time": 6.419, "script_sha256": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a", "shape": "guarded", "seed": 28}
+{"queries": 63, "queries_to_equiv": 49, "missing": [], "spurious": [], "pending": 0, "collapses": 0, "time": 2.963, "script_sha256": "5344da4d41b6d2634b969677ea15f6c26239f3384662fbcc57df8b54084c7ad4", "shape": "guarded", "seed": 28}

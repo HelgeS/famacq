@@ -242,7 +242,11 @@ def relation_of(c):
 
 
 def bool_pair(u, v):
-    return [u.implies(v), v.implies(u), u.implies(~v), v.implies(~u), (~u).implies(v), u == v]
+    """The five Boolean pair candidates.
+
+    ``v -> ~u`` is not a candidate: it is the clause ``~u | ~v`` of ``u -> ~v``.
+    """
+    return [u.implies(v), v.implies(u), u.implies(~v), (~u).implies(v), u == v]
 
 
 def ord_pair(u, v):

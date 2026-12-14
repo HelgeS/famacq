@@ -1,7 +1,1 @@
-{
-  "demo": "pc-count",
-  "scale": 3,
-  "mode": "needed",
-  "error": "killed before finishing",
-  "wall_s": 7200.4
-}
+{"demo": "pc-count", "scale": 3, "mode": "needed", "error": "killed before finishing"}

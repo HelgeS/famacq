@@ -1,9 +1,0 @@
-
-Learned 19 constraints in 292 queries.
-
-Learned 24 constraints in 430 queries.
-
-Learned 24 constraints in 430 queries.
-anchored_4x5: 24 learned, 430 queries, 54.125s
-  pending=0, collapses=0, stopped=None
-  missing=0, spurious=0, consistent=True

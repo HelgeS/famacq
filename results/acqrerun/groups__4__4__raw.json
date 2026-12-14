@@ -5,13 +5,13 @@
  "seed": 4,
  "arm": "raw",
  "queries": 332,
- "queries_to_equiv": 327,
+ "queries_to_equiv": 331,
  "queries_positive": 165,
  "queries_negative": 167,
  "phase_queries": {
-  "other": 48,
+  "other": 47,
   "findscope": 281,
-  "findc": 3
+  "findc": 4
  },
  "deduced": 0,
  "missing": [],
@@ -27,23 +27,23 @@
  "sweep_level_times": [],
  "sweep_out_of_time": false,
  "n_learned": 25,
- "time": 10.069,
- "script_sha256": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a",
- "solves": 883,
- "cut": 3,
+ "time": 9.663,
+ "script_sha256": "75cf0a8d7d8f9aeadf4a6d69757a453fe1fcbde159b8c3baf0bd4bf6a11816d0",
+ "solves": 813,
+ "cut": 5,
  "load_before": [
-  20.154296875,
-  10.533203125,
-  7.19482421875
+  35.13330078125,
+  37.5732421875,
+  30.55322265625
  ],
  "load_after": [
-  21.1943359375,
-  11.0751953125,
-  7.4072265625
+  34.958984375,
+  37.455078125,
+  30.59033203125
  ],
- "host": "n019",
+ "host": "n021",
  "cpus": 2,
- "python": "3.12.13",
+ "python": "3.12.16",
  "versions": {
   "pycona": "0.4.1",
   "cpmpy": "0.10.0",

@@ -1,1 +1,146 @@
-{"kind": "fam", "t": "groups", "scale": 6, "seed": 2, "arm": "sweep", "q": 490, "toT": 462, "miss": 0, "spur": 0, "pending": 0, "collapses": 0, "stopped": null, "certified": true, "certified_full": true, "certified_arity": 25, "sweep_queries": 25, "cut": 25, "time": 874.79, "sha": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a", "load": 1.1083984375}
+{
+ "kind": "fam",
+ "t": "groups",
+ "scale": 6,
+ "seed": 2,
+ "arm": "sweep",
+ "queries": 495,
+ "queries_to_equiv": 469,
+ "queries_positive": 233,
+ "queries_negative": 262,
+ "phase_queries": {
+  "other": 92,
+  "findscope": 394,
+  "findc": 9
+ },
+ "deduced": 46,
+ "missing": [],
+ "spurious": [],
+ "pending": 0,
+ "collapses": 0,
+ "stopped": null,
+ "certified": true,
+ "certified_full": true,
+ "certified_arity": 25,
+ "sweep_queries": 25,
+ "sweep_time": 594.8,
+ "sweep_level_times": [
+  [
+   3,
+   34.09
+  ],
+  [
+   4,
+   36.35
+  ],
+  [
+   5,
+   37.22
+  ],
+  [
+   6,
+   38.65
+  ],
+  [
+   7,
+   42.0
+  ],
+  [
+   8,
+   49.72
+  ],
+  [
+   9,
+   60.73
+  ],
+  [
+   10,
+   78.66
+  ],
+  [
+   11,
+   105.32
+  ],
+  [
+   12,
+   134.28
+  ],
+  [
+   13,
+   167.76
+  ],
+  [
+   14,
+   203.4
+  ],
+  [
+   15,
+   244.43
+  ],
+  [
+   16,
+   280.64
+  ],
+  [
+   17,
+   317.85
+  ],
+  [
+   18,
+   354.45
+  ],
+  [
+   19,
+   395.65
+  ],
+  [
+   20,
+   431.35
+  ],
+  [
+   21,
+   470.17
+  ],
+  [
+   22,
+   509.04
+  ],
+  [
+   23,
+   547.87
+  ],
+  [
+   24,
+   588.6
+  ],
+  [
+   25,
+   626.09
+  ]
+ ],
+ "sweep_out_of_time": false,
+ "n_learned": 36,
+ "time": 626.324,
+ "script_sha256": "75cf0a8d7d8f9aeadf4a6d69757a453fe1fcbde159b8c3baf0bd4bf6a11816d0",
+ "solves": 1847,
+ "cut": 21,
+ "load_before": [
+  4.8203125,
+  12.99365234375,
+  13.96728515625
+ ],
+ "load_after": [
+  49.29150390625,
+  38.49072265625,
+  26.6708984375
+ ],
+ "host": "n021",
+ "cpus": 2,
+ "python": "3.12.16",
+ "versions": {
+  "pycona": "0.4.1",
+  "cpmpy": "0.10.0",
+  "ortools": "9.14.6206",
+  "numpy": "2.4.2"
+ }
+}

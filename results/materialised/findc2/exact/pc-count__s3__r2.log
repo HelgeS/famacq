@@ -1,9 +1,9 @@
 Model: pc_config  (demo pc-count, scale 3, mode exact)
   mode exact: target group sizes [2, 3, 5], projected bias 1,112
-  bias built: 1,112 candidates in 0.0s
+  bias built: 941 candidates in 0.0s
 
-Learned 31 constraints in 279 queries.
+Learned 32 constraints in 265 queries.
 
-  learned 31 constraints in 15.63s (279 queries, 133 yes / 146 no)
+  learned 32 constraints in 12.40s (265 queries, 130 yes / 135 no)
   target constraints entailed by C_L: 36/36
   learned constraints not entailed by the target: 0

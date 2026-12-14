@@ -1,9 +1,9 @@
 Model: groups_13  (demo groups, scale 3, mode needed)
   mode needed: target group sizes [3], projected bias 10,790
-  bias built: 10,790 candidates in 0.1s
+  bias built: 10,712 candidates in 0.1s
 
-Learned 21 constraints in 187 queries.
+Learned 21 constraints in 191 queries.
 
-  learned 21 constraints in 60.17s (187 queries, 91 yes / 96 no)
+  learned 21 constraints in 64.62s (191 queries, 93 yes / 98 no)
   target constraints entailed by C_L: 24/24
   learned constraints not entailed by the target: 0

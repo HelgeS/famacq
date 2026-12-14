@@ -6,7 +6,7 @@ AcqNogoods: ``results/acqnogoods/runs/acq_{target}_{s}_{seed}_{order}.json``
 ``--order declared``).  FamAcq: ``results/targets`` (s = 3, the runs of
 Table tab:results) and ``results/acqrerun`` (``groups`` at s = 4, 6, 10).  The
 sweep: ``results/acqnogoods/runs/fam_groups_{s}_{seed}_sweep.json``; the runs
-that did not end in 30 minutes have no record (``results/acqnogoods/sweep_timeouts.log``
+that did not end in 24 h have no record (``results/acqnogoods/sweep_timeouts.log``
 lists them).
 The fuzz paragraph: ``results/acqnogoods/fuzz_acqnogoods`` and
 ``fuzz_famacq`` (60 targets for each shape, deduced answers for both).
@@ -109,8 +109,8 @@ def text(A, F):
         r = json.load(open(f))
         sweep[r["scale"]].append(r)
     for s in (3, 4, 6, 10):
-        rs = sweep[s]  # a run that the limit of 30 minutes stopped leaves no record
-        print(f"- groups, s = {s}, sweep: {len(rs)} of 10 runs end in 30 minutes, "
+        rs = sweep[s]  # a run that the limit of 24 h stopped leaves no record
+        print(f"- groups, s = {s}, sweep: {len(rs)} of 10 runs end in 24 h, "
               f"{sum(r['certified_full'] for r in rs)} with the certificate for Gamma")
 
 

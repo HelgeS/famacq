@@ -8,7 +8,11 @@ cell, ``materialised.py one``) and the ``raw`` runs of ``results/acqrerun``
 * ``findc/{exact,needed}``, ``findc2/{exact,needed}``: the first runs.  FindC ran
   with no time limit; FindC2 with a limit of 2,400 s.
 * ``findc/needed_7200``, ``findc2/needed_7200``: the cells with no result,
-  again with a limit of 7,200 s.  A run that a limit stopped has the record
+  again with a limit of 7,200 s.
+* ``features``, ``groups`` and ``pc-count`` (the targets with Boolean pairs) ran
+  again with the five Boolean pair relations of ``famacq.py``, each cell with a
+  limit of 7,200 s; on ``pc-count`` with ``needed`` these records are in
+  ``*/needed_7200``.  A run that a limit stopped has the record
   ``"error": "killed before finishing"``.
 * The FindC runs of ``nvalue-merged`` with ``needed``: 1 record; the 2 other runs
   were stopped by hand after 2 h and left no record.
@@ -48,12 +52,12 @@ RUNS = 3
 
 # The rows of the tex of the paper: a row that differs gets a note.
 TEX = {
-    "features": r"147--187 & 359 & 106--109; 0 & 103--113; 0 & 6{,}512 & 136--156; 0 & 147--167; 0",
-    "groups": r"235--270 & 503 & 154--164; 0 & 175--176; 0 & 10{,}790 & 187--220; 0 & 187--218; 0",
+    "features": r"145--191 & 304 & 103--106; 0 & 99--131; 0 & 6{,}457 & 140--143; 0 & 139--152; 0",
+    "groups": r"231--269 & 425 & 153--171; 0 & 165--171; 0 & 10{,}712 & 205--219; 0 & 191--214; 0",
     "anchored": r"154--200 & 288 & 100--111; 2 & 100--108; 0 & 19{,}074 & 286--308; 0 & 547--577; 0",
     "nvalue": r"289--365 & 474 & 160--170; 1 & 153--160; 0 & 174{,}594 & 389--755; 3 & n.r.",
     "nvalue-merged": r"286--394 & 474 & 170--179; 1 & 161--165; 0 & 174{,}594 & 527; 1$^{\ast}$ & n.r.",
-    "pc-count": r"394--557 & 1{,}112 & 256--275; 2 & 279--324; 0 & 990{,}128 & 276; 1$^{\ast}$ & n.r.",
+    "pc-count": r"421--551 & 941 & 268--298; 0 & 262--274; 0 & 989{,}957 & n.r. & n.r.",
     "packing-count": r"172--208 & 160 & 73--83; 3 & n.r.$^{\dagger}$ & 164 & 64--76; 3 & n.r.$^{\dagger}$",
 }
 

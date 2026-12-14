@@ -1,11 +1,3 @@
-fam failed 0
-acq failed 0
-timeout fam groups 6 0 sweep
-timeout fam groups 6 1 sweep
-timeout fam groups 6 3 sweep
-timeout fam groups 6 5 sweep
-timeout fam groups 6 8 sweep
-timeout fam groups 6 9 sweep
 timeout fam groups 10 0 sweep
 timeout fam groups 10 1 sweep
 timeout fam groups 10 2 sweep
@@ -16,6 +8,3 @@ timeout fam groups 10 6 sweep
 timeout fam groups 10 7 sweep
 timeout fam groups 10 8 sweep
 timeout fam groups 10 9 sweep
-sweep failed 16
-
-[exited with code 0]

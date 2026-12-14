@@ -28,23 +28,23 @@
  "sweep_level_times": [],
  "sweep_out_of_time": false,
  "n_learned": 22,
- "time": 15.769,
- "script_sha256": "cb6a05d25380075870fe9df093f828e686947b4d56f03806f7148cba0188cd4a",
+ "time": 17.019,
+ "script_sha256": "75cf0a8d7d8f9aeadf4a6d69757a453fe1fcbde159b8c3baf0bd4bf6a11816d0",
  "solves": 860,
  "cut": 7,
  "load_before": [
-  7.1044921875,
-  3.04931640625,
-  4.22119140625
+  48.779296875,
+  38.90771484375,
+  26.99755859375
  ],
  "load_after": [
-  7.3037109375,
-  3.29248046875,
-  4.28271484375
+  48.0537109375,
+  39.23779296875,
+  27.29736328125
  ],
- "host": "n019",
+ "host": "n021",
  "cpus": 2,
- "python": "3.12.13",
+ "python": "3.12.16",
  "versions": {
   "pycona": "0.4.1",
   "cpmpy": "0.10.0",

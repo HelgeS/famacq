@@ -339,14 +339,14 @@ def _count_family(variables, kind, names, cond, guard, max_cond):
 
 
 def _distance_layer_count(variables, distance):
-    """Pairwise layer count: booleans (6 per pair + 2 self-loops), int pairs
+    """Pairwise layer count: booleans (5 per pair + 2 self-loops), int pairs
     (4 relations, or 2 orderings + the per-pair distance version space when
     ``distance``)."""
     bools = [n for n, v in variables.items() if is_bool(v)]
     ints = [n for n, v in variables.items() if not is_bool(v)]
     total = 0
     if bools:
-        total += 6 * comb(len(bools), 2) + 2 * len(bools)
+        total += 5 * comb(len(bools), 2) + 2 * len(bools)
     if ints:
         vs = [variables[n] for n in ints]
         if distance:
